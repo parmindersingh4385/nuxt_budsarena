@@ -25,60 +25,63 @@ const list = computed(() => {
 </script>
 
 <template>
-    <div class="brands-page">
-        <nav class="crumbs" aria-label="Breadcrumb">
-            <NuxtLink to="/">Home</NuxtLink><span aria-hidden="true">›</span>
-            <b>Brands</b>
-        </nav>
+    <div class="brandsPage">
+        <div class="page-wrap">
+            <header class="head">
+                <nav class="crumbs" aria-label="Breadcrumb">
+                    <NuxtLink to="/">Home</NuxtLink
+                    ><span aria-hidden="true">›</span><b>Brands</b>
+                </nav>
+                <h1>Earbuds Brands</h1>
+                <p class="lead">
+                    Explore earbuds from some of the most popular brands.
+                </p>
+            </header>
 
-        <h1>Earbuds Brands</h1>
-        <p class="intro">
-            Explore earbuds from some of the most popular brands.
-        </p>
+            <div class="search">
+                <Icon name="material-symbols:search" class="s-icon" />
+                <input
+                    v-model="search"
+                    type="search"
+                    placeholder="Search brands…"
+                    aria-label="Search brands"
+                />
+            </div>
 
-        <div class="search">
-            <Icon name="material-symbols:search" class="s-icon" />
-            <input
-                v-model="search"
-                type="search"
-                placeholder="Search brands…"
-                aria-label="Search brands"
-            />
+            <div v-if="list.length" class="brand-grid">
+                <NuxtLink
+                    v-for="b in list"
+                    :key="b.slug"
+                    :to="`/brands/${b.slug}`"
+                    class="brand-card"
+                >
+                    <div class="logo">
+                        <img
+                            v-if="b.logo"
+                            :src="b.logo"
+                            :alt="`${b.name} logo`"
+                            loading="lazy"
+                        />
+                        <span v-else class="initial">{{
+                            b.name.charAt(0)
+                        }}</span>
+                    </div>
+                    <strong>{{ b.name }}</strong>
+                    <small v-if="b.count">{{ b.count }} earbuds</small>
+                    <span class="explore"
+                        >Explore <Icon name="material-symbols:arrow-right-alt"
+                    /></span>
+                </NuxtLink>
+            </div>
+            <p v-else class="empty">No brands found for “{{ search }}”.</p>
         </div>
-
-        <div v-if="list.length" class="brand-grid">
-            <NuxtLink
-                v-for="b in list"
-                :key="b.slug"
-                :to="`/brands/${b.slug}`"
-                class="brand-card"
-            >
-                <div class="logo">
-                    <img
-                        v-if="b.logo"
-                        :src="b.logo"
-                        :alt="`${b.name} logo`"
-                        loading="lazy"
-                    />
-                    <span v-else class="initial">{{ b.name.charAt(0) }}</span>
-                </div>
-                <strong>{{ b.name }}</strong>
-                <small v-if="b.count">{{ b.count }} earbuds</small>
-                <span class="explore"
-                    >Explore <Icon name="material-symbols:arrow-right-alt"
-                /></span>
-            </NuxtLink>
-        </div>
-        <p v-else class="empty">No brands found for “{{ search }}”.</p>
     </div>
 </template>
 
 <style scoped>
-.brands-page {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 16px 16px 70px;
+.brandsPage {
     color: #1b1d20;
+    line-height: 1.5;
     font-family:
         'Poppins',
         system-ui,
@@ -86,19 +89,35 @@ const list = computed(() => {
         'Segoe UI',
         Roboto,
         sans-serif;
+    padding-bottom: 70px;
+}
+.brandsPage * {
+    box-sizing: border-box;
+}
+.brandsPage a {
+    text-decoration: none;
+    color: inherit;
+}
+.brandsPage button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+.brandsPage :focus-visible {
+    outline: 2px solid #12605f;
+    outline-offset: 2px;
 }
 
 .crumbs {
-    padding: 0 0 18px;
-    font-size: 14px;
-    color: #5f666d;
     display: flex;
     gap: 12px;
     align-items: center;
+    padding: 20px 0 14px;
+    font-size: 14px;
+    color: #5f666d;
 }
 .crumbs a {
     color: #12605f;
-    text-decoration: none;
 }
 .crumbs b {
     color: #1b1d20;

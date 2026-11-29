@@ -480,12 +480,6 @@ const saved = (p) => (p.mrp > p.price ? p.mrp - p.price : 0);
     outline: 2px solid #12605f;
     outline-offset: 2px;
 }
-.w {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
 .crumbs {
     display: flex;
     gap: 12px;
