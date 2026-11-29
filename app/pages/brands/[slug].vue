@@ -69,92 +69,100 @@ const off = (e) =>
 
 <template>
     <div class="brand-page">
-        <nav class="crumbs" aria-label="Breadcrumb">
-            <NuxtLink to="/">Home</NuxtLink><span aria-hidden="true">›</span>
-            <NuxtLink to="/brands">Brands</NuxtLink
-            ><span aria-hidden="true">›</span>
-            <b>{{ brand.name }}</b>
-        </nav>
+        <div class="page-wrap">
+            <nav class="crumbs" aria-label="Breadcrumb">
+                <NuxtLink to="/">Home</NuxtLink
+                ><span aria-hidden="true">›</span>
+                <NuxtLink to="/brands">Brands</NuxtLink
+                ><span aria-hidden="true">›</span>
+                <b>{{ brand.name }}</b>
+            </nav>
 
-        <header class="head">
-            <h1>{{ brand.name }} Earbuds</h1>
-            <p>
-                Explore {{ brand.name }} earbuds and compare prices, features,
-                specifications and ratings.
-            </p>
-        </header>
+            <header class="head">
+                <h1>{{ brand.name }} Earbuds</h1>
+                <p>
+                    Explore {{ brand.name }} earbuds and compare prices,
+                    features, specifications and ratings.
+                </p>
+            </header>
 
-        <div class="tools">
-            <div class="search">
-                <Icon name="material-symbols:search" class="s-icon" />
-                <input
-                    v-model="search"
-                    type="search"
-                    :placeholder="`Search ${brand.name} earbuds…`"
-                    :aria-label="`Search ${brand.name} earbuds`"
-                />
+            <div class="tools">
+                <div class="search">
+                    <Icon name="material-symbols:search" class="s-icon" />
+                    <input
+                        v-model="search"
+                        type="search"
+                        :placeholder="`Search ${brand.name} earbuds…`"
+                        :aria-label="`Search ${brand.name} earbuds`"
+                    />
+                </div>
+                <label class="sort">
+                    <span>Sort by</span>
+                    <select v-model="sort">
+                        <option value="rating">Top rated</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                    </select>
+                </label>
             </div>
-            <label class="sort">
-                <span>Sort by</span>
-                <select v-model="sort">
-                    <option value="rating">Top rated</option>
-                    <option value="low">Price: Low to High</option>
-                    <option value="high">Price: High to Low</option>
-                </select>
-            </label>
-        </div>
 
-        <p class="count">
-            {{ list.length }} {{ list.length === 1 ? 'earbud' : 'earbuds' }}
-        </p>
+            <p class="count">
+                {{ list.length }} {{ list.length === 1 ? 'earbud' : 'earbuds' }}
+            </p>
 
-        <div v-if="list.length" class="grid">
-            <NuxtLink
-                v-for="e in list"
-                :key="e.slug"
-                :to="`/earbuds/${e.slug}`"
-                class="card"
-            >
-                <div class="img">
-                    <img
-                        v-if="e.image"
-                        :src="e.image"
-                        :alt="e.name"
-                        loading="lazy"
-                    />
-                    <Icon
-                        v-else
-                        name="material-symbols:headphones-outline"
-                        class="ph"
-                    />
-                    <span v-if="off(e)" class="badge">{{ off(e) }}% OFF</span>
-                </div>
-                <h3>{{ e.name }}</h3>
-                <div class="rate">
-                    <Icon name="material-symbols:star-rounded" class="star" />
-                    <b>{{ e.rating }}</b>
-                    <span
-                        >({{
-                            new Intl.NumberFormat('en-IN').format(e.reviews)
-                        }})</span
-                    >
-                </div>
-                <div class="price">
-                    <strong>{{ inr(e.price) }}</strong>
-                    <s v-if="e.mrp > e.price">{{ inr(e.mrp) }}</s>
-                </div>
-            </NuxtLink>
+            <div v-if="list.length" class="grid">
+                <NuxtLink
+                    v-for="e in list"
+                    :key="e.slug"
+                    :to="`/earbuds/${e.slug}`"
+                    class="card"
+                >
+                    <div class="img">
+                        <img
+                            v-if="e.image"
+                            :src="e.image"
+                            :alt="e.name"
+                            loading="lazy"
+                        />
+                        <Icon
+                            v-else
+                            name="material-symbols:headphones-outline"
+                            class="ph"
+                        />
+                        <span v-if="off(e)" class="badge"
+                            >{{ off(e) }}% OFF</span
+                        >
+                    </div>
+                    <h3>{{ e.name }}</h3>
+                    <div class="rate">
+                        <Icon
+                            name="material-symbols:star-rounded"
+                            class="star"
+                        />
+                        <b>{{ e.rating }}</b>
+                        <span
+                            >({{
+                                new Intl.NumberFormat('en-IN').format(
+                                    e.reviews
+                                )
+                            }})</span
+                        >
+                    </div>
+                    <div class="price">
+                        <strong>{{ inr(e.price) }}</strong>
+                        <s v-if="e.mrp > e.price">{{ inr(e.mrp) }}</s>
+                    </div>
+                </NuxtLink>
+            </div>
+            <p v-else class="empty">No earbuds found.</p>
         </div>
-        <p v-else class="empty">No earbuds found.</p>
     </div>
 </template>
 
 <style scoped>
 .brand-page {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 16px 16px 70px;
     color: #1b1d20;
+    line-height: 1.5;
     font-family:
         'Poppins',
         system-ui,
@@ -162,33 +170,44 @@ const off = (e) =>
         'Segoe UI',
         Roboto,
         sans-serif;
+    padding-bottom: 70px;
+}
+.brand-page * {
+    box-sizing: border-box;
+}
+.brand-page a {
+    text-decoration: none;
+    color: inherit;
+}
+.brand-page button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+.brand-page :focus-visible {
+    outline: 2px solid #12605f;
+    outline-offset: 2px;
 }
 .crumbs {
-    padding: 0 0 18px;
-    font-size: 14px;
-    color: #5f666d;
     display: flex;
     gap: 12px;
     align-items: center;
+    padding: 20px 0 14px;
+    font-size: 14px;
+    color: #5f666d;
 }
 .crumbs a {
     color: #12605f;
-    text-decoration: none;
 }
 .crumbs b {
     color: #1b1d20;
     font-weight: 500;
 }
-.head h1 {
+h1 {
     margin: 0;
     font-size: 32px;
     font-weight: 600;
     line-height: 1.2;
-}
-.head p {
-    margin: 10px 0 24px;
-    color: #5f666d;
-    font-size: 15px;
 }
 .tools {
     display: flex;
@@ -351,9 +370,7 @@ const off = (e) =>
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
     }
-    .head h1 {
-        font-size: 26px;
-    }
+
     .sort {
         width: 100%;
     }

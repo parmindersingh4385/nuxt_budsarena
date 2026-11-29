@@ -123,7 +123,6 @@ const list = computed(() => {
     color: #1b1d20;
     font-weight: 500;
 }
-
 h1 {
     margin: 0;
     font-size: 32px;
