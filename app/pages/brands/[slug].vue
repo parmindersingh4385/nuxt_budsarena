@@ -233,13 +233,20 @@ h1 {
 .search input,
 .sort select {
     height: 42px;
+    min-width: 170px;
     border: 1px solid #cfd3d9;
     border-radius: 8px;
+    padding: 0 40px 0 12px;
     font: inherit;
     font-size: 14px;
     color: #1b1d20;
-    background: #fff;
-    outline: none;
+    background-color: #fff;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235f666d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
 }
 .search input {
     width: 100%;
