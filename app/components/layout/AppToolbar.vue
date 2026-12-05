@@ -183,11 +183,18 @@ watch(
 }
 .nav a:hover {
     color: var(--teal);
-    background: #f0f5f5;
+    text-decoration: underline;
+    text-decoration-color: #9bbaba;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
 }
 /* NuxtLink adds this class to the link of the current page */
 .nav a.router-link-exact-active {
     color: var(--teal);
+    text-decoration: underline;
+    text-decoration-color: var(--teal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
 }
 
 a:focus-visible,
@@ -238,6 +245,19 @@ button:focus-visible {
     .drawer a.router-link-exact-active {
         background: #f0f5f5;
         color: #0f6b6b;
+    }
+    .drawer a:hover:not(.router-link-exact-active) {
+        background: transparent;
+        text-decoration: underline;
+        text-decoration-color: #9bbaba;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 5px;
+    }
+    .drawer a.router-link-exact-active {
+        text-decoration: underline;
+        text-decoration-color: #0f6b6b;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 5px;
     }
 }
 </style>
