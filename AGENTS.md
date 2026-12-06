@@ -1,36 +1,35 @@
-# BudsArena Project Instructions
+# BudsArena - Frontend Testing Project
 
 ## Project
 
-BudsArena is an earbuds comparison website.
+- Framework: Nuxt.js
+- Language: Vue 3 / JavaScript / TypeScript
+- Testing: Playwright
+- Purpose: Automated frontend testing and UI validation.
 
-## Technology
+## Instructions for Codex
 
-- Nuxt.js
-- Vue 3
-- JavaScript
-- Composition API
-- SCSS
+1. Inspect the existing Nuxt.js application before testing.
+2. Never modify application code without my approval.
+3. Use the existing routes and components.
+4. Start the application using its existing development command.
+5. Test the actual running application using Playwright.
+6. Test desktop and mobile layouts.
+7. Verify navigation, search, filters and comparison features.
+8. Check JavaScript console errors and failed network requests.
+9. Take screenshots of important pages.
+10. Report all failed tests with reproduction steps.
+11. Do not use fake application data unless explicitly requested.
+12. Preserve existing user authentication and application data.
 
-## Development Rules
+## Main testing targets
 
-- Follow the existing project architecture.
-- Use Vue 3 Composition API.
-- Use reusable components.
-- Maintain responsive layouts for desktop and mobile.
-- Follow existing naming conventions.
-- Keep SEO-friendly URLs.
-- Avoid unnecessary dependencies.
-- Do not remove existing functionality.
-- Do not modify unrelated files.
-
-## Before Making Changes
-
-- Inspect relevant existing files.
-- Understand the current implementation.
-- Explain major changes before implementing them.
-
-## Testing
-
-- Run the appropriate build or lint command after changes.
-- Fix errors introduced by your modifications.
+- Homepage
+- Explore page
+- Brands page
+- Brand detail pages
+- Earbud detail pages
+- Search functionality
+- Earbud comparison
+- Mobile navigation
+- Responsive layouts
