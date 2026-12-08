@@ -2,7 +2,7 @@
   pages/explore.vue  (Nuxt 3, plain <script setup>, no props, no TypeScript)
   Route: /explore
   Example: /explore?minPrice=3000&use=gym&anc=true
-  Supported query params: q, minPrice, maxPrice, use, anc, sort (rating | low | high | reviews)
+  Supported query params: q, minPrice, maxPrice, use, anc, sort (rating | low | high | reviews | battery)
   Needs: @nuxt/icon + @iconify-json/material-symbols
   Header and footer live in layouts/default.vue, not in this file.
   `catalog` below is SAMPLE data. Replace with your API, e.g.:
@@ -80,6 +80,7 @@ const catalog = [
     },
     {
         slug: 'realme-buds-air-7',
+        battery: 52, // hours, same value as the home page and compare page
         name: 'Realme Buds Air 7',
         image: 'https://m.media-amazon.com/images/I/61ieBxHtuKL._SL1500_.jpg',
         rating: 4.3,
@@ -96,6 +97,7 @@ const catalog = [
     },
     {
         slug: 'oneplus-nord-buds-3',
+        battery: 43, // hours, same value as the home page and compare page
         name: 'OnePlus Nord Buds 3',
         image: 'https://m.media-amazon.com/images/I/61ieBxHtuKL._SL1500_.jpg',
         rating: 4.1,
@@ -112,6 +114,7 @@ const catalog = [
     },
     {
         slug: 'boat-airdopes-141',
+        battery: 42, // hours, same value as the home page and compare page
         name: 'boAt Airdopes 141',
         image: 'https://m.media-amazon.com/images/I/61ieBxHtuKL._SL1500_.jpg',
         rating: 4.0,
@@ -128,6 +131,7 @@ const catalog = [
     },
     {
         slug: 'realme-buds-t300',
+        battery: 40, // hours, same value as the home page and compare page
         name: 'Realme Buds T300',
         image: 'https://m.media-amazon.com/images/I/61ieBxHtuKL._SL1500_.jpg',
         rating: 4.2,
@@ -160,7 +164,8 @@ const sortOptions = [
     { value: 'rating', label: 'Top rated' },
     { value: 'reviews', label: 'Most reviewed' },
     { value: 'low', label: 'Price: Low to High' },
-    { value: 'high', label: 'Price: High to Low' }
+    { value: 'high', label: 'Price: High to Low' },
+    { value: 'battery', label: 'Best battery' }
 ];
 
 // ---------- Filters come from the URL ----------
@@ -293,6 +298,9 @@ const results = computed(() => {
     else if (sort.value === 'high') items.sort((a, b) => b.price - a.price);
     else if (sort.value === 'reviews')
         items.sort((a, b) => b.reviews - a.reviews);
+    else if (sort.value === 'battery')
+        // Longest battery first; earbuds without a battery figure go last
+        items.sort((a, b) => (b.battery ?? -1) - (a.battery ?? -1) || b.rating - a.rating);
     else items.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
     return items;
 });
