@@ -494,6 +494,14 @@ h1 em {
     padding: 6px 6px 6px 16px;
     max-width: 540px;
 }
+.search:focus-within {
+    border-color: #12605f;
+    box-shadow: 0 0 0 3px rgba(18, 96, 95, 0.15);
+}
+/* The box itself shows focus (:focus-within), so don't draw a second outline on the input */
+.home .search input:focus-visible {
+    outline: none;
+}
 .s-ic {
     font-size: 22px;
     color: #5f666d;

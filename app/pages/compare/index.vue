@@ -539,6 +539,10 @@ h1 em {
     border-color: #12605f;
     box-shadow: 0 0 0 3px rgba(18, 96, 95, 0.15);
 }
+/* The box itself shows focus (:focus-within), so don't draw a second outline on the input */
+.cmp .sr input:focus-visible {
+    outline: none;
+}
 .sr.off {
     background: #f6f7f8;
 }

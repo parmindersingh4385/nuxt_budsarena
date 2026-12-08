@@ -539,6 +539,10 @@ h1 {
     border-color: #12605f;
     box-shadow: 0 0 0 3px rgba(18, 96, 95, 0.15);
 }
+/* The box itself shows focus (:focus-within), so don't draw a second outline on the input */
+.explorePage .sr input:focus-visible {
+    outline: none;
+}
 .sr input {
     flex: 1;
     border: 0;
@@ -775,6 +779,10 @@ h1 {
         flex-direction: column;
         align-items: stretch;
         gap: 12px;
+    }
+    /* In the stacked layout flex: 1 squashed the search box to 25px tall */
+    .sr {
+        flex: none;
     }
     .sort {
         justify-content: space-between;
