@@ -5,7 +5,7 @@
 }) */
 
 export default defineNuxtConfig({
-    modules: ['@nuxt/fonts', '@nuxt/icon/module'],
+    modules: ['@nuxt/fonts', '@nuxt/icon/module', '@pinia/nuxt'],
     css: ['~/assets/css/main.css'],
     fonts: {
         families: [
