@@ -1,6 +1,18 @@
 
-import type { DefineComponent, SlotsType } from 'vue'
-type IslandComponent<T> = DefineComponent<{}, {refresh: () => Promise<void>}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, SlotsType<{ fallback: { error: unknown } }>> & T
+import type { DefineComponent, SlotsType, VNodeProps } from 'vue'
+
+type IslandSerialized<T> = T extends string | number | boolean | null | undefined
+  ? T
+  : T extends ((...args: any[]) => any) | Date | Map<any, any> | Set<any> | RegExp | bigint | symbol
+    ? never
+    : T extends object
+      ? { [K in keyof T]: IslandSerialized<T[K]> }
+      : T
+type IslandProps<T> = T extends new (...args: any) => { $props: infer P }
+  ? new () => { $props: { [K in keyof P]: K extends `on${Capitalize<string>}` | keyof VNodeProps ? P[K] : P[K] & IslandSerialized<P[K]> } }
+  : unknown
+type IslandComponent<T> = DefineComponent<{}, {refresh: () => Promise<void>}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, SlotsType<{ fallback: { error: unknown } }>> & T & IslandProps<T>
+
 
 type HydrationStrategies = {
   hydrateOnVisible?: IntersectionObserverInit | true
@@ -29,7 +41,13 @@ export const NuxtWelcome: typeof import("../node_modules/nuxt/dist/app/component
  */
 export const NuxtLayout: typeof import("../node_modules/nuxt/dist/app/components/nuxt-layout")['default']
 /**
- * Catches client-side errors from its default slot and renders an error slot.
+ * Catches errors from its default slot, on the server and the client, and renders an error slot.
+ *
+ * @see https://nuxt.com/docs/4.x/api/components/nuxt-error-boundary
+ */
+export const NuxtErrorBoundary: typeof import("../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']
+/**
+ * Catches errors from its default slot, on the server and the client, and renders an error slot.
  *
  * @see https://nuxt.com/docs/4.x/api/components/nuxt-error-boundary
  */
@@ -132,7 +150,15 @@ export const LazyNuxtLayout: LazyComponent<typeof import("../node_modules/nuxt/d
 /**
  * Lazy-loaded version of `<NuxtErrorBoundary>`.
  *
- * Catches client-side errors from its default slot and renders an error slot.
+ * Catches errors from its default slot, on the server and the client, and renders an error slot.
+ *
+ * @see https://nuxt.com/docs/4.x/api/components/nuxt-error-boundary
+ */
+export const LazyNuxtErrorBoundary: LazyComponent<typeof import("../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']>
+/**
+ * Lazy-loaded version of `<NuxtErrorBoundary>`.
+ *
+ * Catches errors from its default slot, on the server and the client, and renders an error slot.
  *
  * @see https://nuxt.com/docs/4.x/api/components/nuxt-error-boundary
  */

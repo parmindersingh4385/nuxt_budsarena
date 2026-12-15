@@ -36,8 +36,7 @@ app/
   assets/css/main.css      # global styles (.page-wrap container, Poppins font)
   components/layout/       # AppToolbar.vue, BottomToolbar.vue (used as <LayoutAppToolbar /> etc.)
   composables/
-    useBrands.js           # brand list + getBrand(slug)
-    useBrandData.js        # sample brands and earbuds data (stand-in for a future API)
+    useBrands.js           # (unused) static brand list
   pages/                   # file-based routes
     index.vue              # /
     explore.vue            # /explore (search, filters, sort)
@@ -47,7 +46,9 @@ app/
     buying-guide.vue, News-reviews.vue, about.vue, contact-us.vue,
     affiliate-disclosure.vue, privacy-policy.vue, profile.vue
 public/images/brands/      # brand logos, referenced as /images/brands/<slug>.png
-server/                    # empty for now (future API routes)
+server/db/                 # Drizzle schema (brands, earbuds) and Neon client
+server/api/                # /api/earbuds, /api/earbuds/:slug, /api/brands, /api/brands/:slug
+scripts/seed.ts            # seeds Neon: npm run db:seed (npm run db:push for schema changes)
 nuxt.config.ts             # modules, global CSS, fonts
 ```
 
@@ -57,7 +58,7 @@ nuxt.config.ts             # modules, global CSS, fonts
 - Components in subfolders are prefixed by folder name (`components/layout/AppToolbar.vue` is `<LayoutAppToolbar />`).
 - Pages use `<script setup>` without TypeScript, set SEO with `useSeoMeta`, and keep styles in `<style scoped>`.
 - Wrap page content in `.page-wrap` (max width 1180px) for consistent layout.
-- Data is static sample data in composables. Use slugs (lowercase brand/product ids) for routing and lookups.
+- Brands and earbuds live in Neon PostgreSQL (DATABASE_URL in .env) and pages load them with useFetch from /api. Use slugs (lowercase brand/product ids) for routing and lookups.
 - Use Material Symbols icons through `<Icon name="material-symbols:..." />`.
 - Use 4-space indentation and single quotes, matching the existing code.
 
