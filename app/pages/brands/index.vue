@@ -1,7 +1,7 @@
 <!--
   pages/brands/index.vue  (Nuxt 3, plain <script setup>, no props, no TypeScript)
   Route: /brands
-  Needs: composables/useBrandData.js, @nuxt/icon + @iconify-json/material-symbols
+  Data: /api/brands (Neon PostgreSQL via Prisma). Needs @nuxt/icon + @iconify-json/material-symbols
 -->
 <script setup>
 useSeoMeta({
@@ -10,17 +10,23 @@ useSeoMeta({
         'Explore earbuds from popular brands and compare prices, features, specifications and ratings.'
 });
 
-const { brands, earbuds } = useBrandData();
+// Brands come from Neon PostgreSQL through server/api/brands/index.get.ts
+const { data, status, error } = await useFetch('/api/brands', {
+    transform: (res) =>
+        res.data.map((b) => ({
+            name: b.name,
+            slug: b.slug,
+            logo: b.logoUrl,
+            count: b._count?.earbuds ?? 0
+        })),
+    default: () => []
+});
+
 const search = ref('');
 
 const list = computed(() => {
     const q = search.value.trim().toLowerCase();
-    return brands
-        .filter((b) => b.name.toLowerCase().includes(q))
-        .map((b) => ({
-            ...b,
-            count: earbuds.filter((e) => e.brandSlug === b.slug).length
-        }));
+    return data.value.filter((b) => b.name.toLowerCase().includes(q));
 });
 </script>
 
@@ -48,7 +54,11 @@ const list = computed(() => {
                 />
             </div>
 
-            <div v-if="list.length" class="brand-grid">
+            <p v-if="status === 'pending'" class="empty">Loading brands…</p>
+            <p v-else-if="error" class="empty">
+                Couldn't load brands right now. Please try again later.
+            </p>
+            <div v-else-if="list.length" class="brand-grid">
                 <NuxtLink
                     v-for="b in list"
                     :key="b.slug"
