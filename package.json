@@ -3,9 +3,9 @@
     "type": "module",
     "private": true,
     "scripts": {
-        "build": "nuxt build",
+        "build": "prisma generate --config prisma7.config.ts && nuxt build",
         "dev": "nuxt dev",
-        "start": "prisma generate --config prisma7.config.ts && node .output/server/index.mjs",
+        "start": "node .output/server/index.mjs",
         "generate": "nuxt generate",
         "preview": "nuxt preview",
         "postinstall": "nuxt prepare"
